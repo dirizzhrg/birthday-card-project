@@ -1,0 +1,215 @@
+body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background-color: #fce4ec; /* สีชมพูอ่อน */
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- เค้กและเทียน --- */
+.cake-container {
+    position: relative; /* สำคัญ: เพื่อให้เทียนและซองจดหมายจัดตำแหน่งได้ */
+    display: inline-block;
+    margin-top: 50px;
+    z-index: 50; /* ให้เค้กอยู่ด้านหน้า */
+}
+.cake-img {
+    width: 300px; /* ขนาดเค้กที่ใช้ในการจัดตำแหน่งเทียน */
+}
+
+/* ตำแหน่งของเทียน */
+.candle {
+    position: absolute;
+    width: 10px;
+    height: 30px;
+    background-color: #fff;
+    border-radius: 2px;
+    z-index: 51; /* ให้เทียนอยู่หน้าเค้ก */
+}
+
+/* ตำแหน่งเทียนตามที่คุณกำหนดสำหรับจอใหญ่ */
+#c1 { top: 70px; left: 90px; }
+#c2 { top: 65px; left: 115px; }
+#c3 { top: 60px; left: 140px; } /* เทียนกลาง */
+#c4 { top: 65px; left: 165px; }
+#c5 { top: 70px; left: 190px; }
+
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: -3px;
+    width: 16px;
+    height: 20px;
+    background: #ffcc00; /* สีเหลืองเปลวไฟ */
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 1s infinite alternate;
+    z-index: 11; 
+}
+
+.flame.off {
+    background: none; /* ไม่มีไฟ */
+    height: 5px;
+    box-shadow: none;
+    animation: none;
+}
+
+@keyframes flicker {
+    from { transform: scale(1.0); opacity: 1; }
+    to { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* --- ซองจดหมายลอยขึ้น (สำคัญมาก) --- */
+.envelope-area {
+    position: absolute; /* สำคัญ: ต้องเป็น absolute เพื่อลอยได้ */
+    /* ตำแหน่งเริ่มต้น: ซ่อนอยู่ใต้เค้ก/ด้านหลัง */
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, 50px); /* ตำแหน่งเริ่มต้นที่ซ่อน */
+    opacity: 0; 
+    z-index: 10; /* อยู่หลังเค้กตอนแรก */
+    
+    transition: all 1.5s ease-out; /* ทำให้การลอยดูนุ่มนวล */
+}
+
+.envelope-area.show-and-float {
+    /* สถานะหลังเป่าเทียน: ลอยขึ้นมาด้านหน้า */
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -200px); /* ลอยขึ้นไปด้านบน */
+    opacity: 1; 
+    z-index: 100; /* มาอยู่ด้านหน้าเค้ก */
+}
+
+.envelope {
+    width: 250px;
+    background-color: #ff99aa; /* ซองสีชมพู */
+    padding: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+/* --- กล่องจดหมาย Popup --- */
+.letter-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 700px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* --- แกลเลอรี่รูปภาพ --- */
+.gallery {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin: 20px auto;
+}
+.gallery-track {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+}
+.gallery-track img {
+    min-width: 100%; /* แสดงทีละ 1 รูป */
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+}
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+/* ========================================= */
+/* --- ส่วนสำหรับมือถือ (Media Queries) --- */
+/* ========================================= */
+@media (max-width: 600px) {
+    
+    h1 {
+        font-size: 1.8em;
+    }
+    .letter-content h2 {
+        font-size: 1.5em;
+    }
+    .letter-content p {
+        font-size: 0.9em;
+    }
+
+    .cake-img {
+        width: 200px; /* ลดขนาดรูปเค้กให้เล็กลง */
+    }
+
+    .candle {
+        width: 8px; /* ลดขนาดเทียน */
+        height: 25px;
+    }
+    
+    /* ตำแหน่งเทียนสำหรับมือถือ (อิงตามสัดส่วน) */
+    #c1 { top: 45px; left: 60px; }
+    #c2 { top: 40px; left: 78px; }
+    #c3 { top: 35px; left: 96px; } /* กลาง */
+    #c4 { top: 40px; left: 114px; }
+    #c5 { top: 45px; left: 132px; }
+
+    .envelope-area.show-and-float {
+        transform: translate(-50%, -100px); /* ลอยขึ้นในระยะที่สั้นลง */
+    }
+    
+    .gallery {
+        width: 100%;
+        max-width: 300px;
+    }
+    .gallery-track img {
+        max-height: 250px;
+    }
+    
+    .close-btn {
+        top: 5px;
+        right: 15px;
+        font-size: 24px;
+    }
+}

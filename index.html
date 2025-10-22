@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂สุขสันต์วันเกิดนะน้องชาย! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="birthdaySong" src="hbd-song.mp3" preload="auto" loop></audio>
+
+    <div class="container">
+        <div class="main-screen" id="mainScreen">
+            <h1>🎂สุขสันต์วันเกิดนะน้องชาย!🎂</h1>
+            <div class="cake-container">
+                <img src="cake.png" alt="Birthday Cake" class="cake-img">
+                <div class="candle" id="c1"><div class="flame"></div></div>
+                <div class="candle" id="c2"><div class="flame"></div></div>
+                <div class="candle" id="c3"><div class="flame"></div></div>
+                <div class="candle" id="c4"><div class="flame"></div></div>
+                <div class="candle" id="c5"><div class="flame"></div></div>
+            </div>
+            <p id="blowInstruction">เป่าเทียนกันนน!</p>
+        </div>
+        
+        <div class="envelope-area hidden" id="envelopeArea">
+            <div class="envelope" id="envelope">
+                <p>📩มีความสุขมากๆนะน้องปอน อวยพร!📩</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="letter-popup hidden" id="letterPopup">
+        <div class="letter-content">
+            <span class="close-btn" id="closeLetterBtn">&times;</span>
+            <h2>ถึง น้องปอน...</h2>
+            <p>
+                ในวันเกิดปีนี้ พี่ขอให้ปอนมีความสุขมากๆ คิดสิ่งใดขอให้สมปรารถนาทุกอย่างเลยนะ <br>
+                ขอให้เป็นปีที่ยอดเยี่ยม มีแต่เรื่องราวดีๆ เข้ามาในชีวิต หล่อขึ้นเรื่อยๆทุกปี เล่นเกมเก่งๆไปแบกสาวๆ<br>
+		ตั้งใจเรียน ตั้งใจทำการบ้านมั้ง ให้พี่อิ๋งสอนก็ได้ สู้ๆกับการเรียน
+            </p>
+            <p class="signature">สู้ๆ มีความสุขมากๆ,<br>พี่แก๊บ</p>
+            
+            <hr>
+            <h3>น้องชายสุดหล่อ</h3>
+            <div class="gallery">
+                <div class="gallery-track" id="galleryTrack">
+                    <img src="photo1.jpg" alt="Photo 1">
+                    <img src="photo2.jpg" alt="Photo 2">
+                    
+                    <img src="photo3.jpg" alt="Photo 3">
+                    <img src="photo4.jpg" alt="Photo 4">
+                </div>
+                <button class="prev-btn" id="prevBtn"> &lt; </button>
+                <button class="next-btn" id="nextBtn"> &gt; </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
